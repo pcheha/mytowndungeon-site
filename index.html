@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MyTownDungeon — Your real neighborhood becomes a dungeon</title>
+<meta name="description" content="A GPS-based top-down 2D pixel-art action RPG for mobile. The real-world map within 1 km of your location becomes a procedurally generated instance dungeon." />
+
+<!-- Social preview (optional: drop a 1200x630 image at screenshots/og.png) -->
+<meta property="og:title" content="MyTownDungeon — Your real neighborhood becomes a dungeon" />
+<meta property="og:description" content="A GPS-based top-down 2D pixel-art action RPG. Your real neighborhood, rebuilt as a roguelite dungeon." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="screenshots/og.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg:       #080b12;
+    --bg2:      #0c1320;
+    --panel:    #111a29;
+    --line:     #1d2a3e;
+    --text:     #dbe4f0;
+    --muted:    #8593a8;
+    --cyan:     #34f0df;
+    --magenta:  #b557ff;
+    --maxw:     960px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1200px 700px at 70% -10%, rgba(181,87,255,.16), transparent 60%),
+      radial-gradient(900px 600px at 10% 10%, rgba(52,240,223,.12), transparent 55%),
+      var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    padding: 96px 0 72px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .kicker {
+    font-size: .72rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 28px;
+  }
+  h1.logo {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(1.6rem, 6vw, 3.1rem);
+    line-height: 1.25;
+    margin: 0 0 18px;
+    color: #fff;
+    text-shadow: 0 0 22px rgba(52,240,223,.45), 0 0 46px rgba(181,87,255,.30);
+  }
+  .ko-title {
+    font-size: 1.05rem;
+    letter-spacing: .35em;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+  .tagline {
+    font-size: clamp(1.2rem, 3.4vw, 1.7rem);
+    font-weight: 700;
+    margin: 0 auto 22px;
+    max-width: 16em;
+  }
+  .lede {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 38em;
+    margin: 0 auto 34px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .82rem;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 9px 18px;
+    border-radius: 999px;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 68px 0; border-bottom: 1px solid var(--line); }
+  h2 {
+    font-size: 1.4rem;
+    margin: 0 0 22px;
+    letter-spacing: .01em;
+  }
+  h2 .accent { color: var(--cyan); }
+  section p.body { color: var(--muted); max-width: 44em; font-size: 1.03rem; }
+
+  /* ---------- Features ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 22px 24px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.02rem; color: #fff; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .card .ic { font-size: 1.4rem; margin-bottom: 12px; display: block; }
+
+  /* ---------- Gallery ---------- */
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+  }
+  figure.shot {
+    margin: 0;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: linear-gradient(135deg, #0e1726, #161033);
+  }
+  figure.shot img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  figure.shot .ph {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: .78rem; text-align: center; padding: 12px;
+  }
+  figure.shot figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(transparent, rgba(8,11,18,.85));
+    color: var(--text); font-size: .78rem;
+    padding: 22px 12px 10px;
+  }
+
+  /* ---------- Contact ---------- */
+  .cta {
+    display: inline-block;
+    margin-top: 18px;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--cyan), #1ec6d8);
+    color: #04201d;
+    padding: 13px 26px;
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(52,240,223,.25);
+  }
+  .cta:hover { text-decoration: none; filter: brightness(1.05); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    padding: 40px 0 60px;
+  }
+
+  @media (max-width: 640px) {
+    .grid, .shots { grid-template-columns: 1fr; }
+    header.hero { padding: 72px 0 56px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     REPLACE before deploy:
+       • "mytowndungeon.com" / contact email  → your real domain
+       • screenshots/01.png … 03.png          → your 2-3 game shots
+     ============================================================ -->
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">GPS-Based Mobile Action RPG</div>
+    <h1 class="logo">MyTownDungeon</h1>
+    <div class="ko-title">우리 동네 던전</div>
+    <p class="tagline">Your real neighborhood becomes a dungeon.</p>
+    <p class="lede">
+      A GPS-based top-down 2D pixel-art action RPG for mobile. The real-world map
+      within a 1&nbsp;km radius of your actual location is transformed into a
+      procedurally generated instance dungeon.
+    </p>
+    <span class="pill"><span class="dot"></span> In active development · Unity · Android</span>
+  </div>
+</header>
+
+<section id="concept">
+  <div class="wrap">
+    <h2>The <span class="accent">Concept</span></h2>
+    <p class="body">
+      Your real streets, buildings, and local businesses are reconstructed from
+      OpenStreetMap data and a 1.3-million-business database, then filled with
+      monsters, loot, and roguelite combat — so every neighborhood plays as its
+      own unique dungeon. Walk one block in the real world and the dungeon around
+      you changes with it.
+    </p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Key <span class="accent">Features</span></h2>
+    <div class="grid">
+      <div class="card">
+        <span class="ic">🗺️</span>
+        <h3>Real-map dungeons</h3>
+        <p>Every neighborhood is rebuilt from real geography and plays differently — no two locations generate the same level.</p>
+      </div>
+      <div class="card">
+        <span class="ic">⚔️</span>
+        <h3>Roguelite combat &amp; loot</h3>
+        <p>Category-based drops — gems, potions, buffs, gear, soul stones — each rolled independently, with stacking buff rules.</p>
+      </div>
+      <div class="card">
+        <span class="ic">🎨</span>
+        <h3>Hand-made pixel world</h3>
+        <p>Roads, rooftops, ruins, and terrain crafted as top-down pixel art through a custom asset pipeline.</p>
+      </div>
+      <div class="card">
+        <span class="ic">🌌</span>
+        <h3>A dimensional tone</h3>
+        <p>Moonlighter chibi charm × Hyper Light Drifter palette × a Stranger Things "Upside Down" rift overlay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>From the <span class="accent">build</span></h2>
+    <div class="shots">
+      <figure class="shot">
+        <div class="ph">Drop screenshots/01.png</div>
+        <img src="screenshots/01.png" alt="Real-map dungeon" onerror="this.style.display='none'">
+        <figcaption>Real-map dungeon — Dongtan test build</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="ph">Drop screenshots/02.png</div>
+        <img src="screenshots/02.png" alt="Buildings and roads from OSM" onerror="this.style.display='none'">
+        <figcaption>Buildings &amp; roads from OpenStreetMap</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="ph">Drop screenshots/03.png</div>
+        <img src="screenshots/03.png" alt="Ruins with dimensional rifts" onerror="this.style.display='none'">
+        <figcaption>Ruins &amp; dimensional rifts</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="wrap">
+    <h2>Tech &amp; <span class="accent">status</span></h2>
+    <p class="body">
+      Built in Unity · OpenStreetMap geometry · 1.3M-business database ·
+      Android target · Solo developer. Currently in active development, with a
+      live test build over real map data.
+    </p>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <h2>Get in <span class="accent">touch</span></h2>
+    <p class="body">Building this solo and sharing progress. Reach out anytime.</p>
+    <a class="cta" href="mailto:contact@mytowndungeon.com">contact@mytowndungeon.com</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 MyTownDungeon · 우리 동네 던전 · Built with Unity
+</footer>
+
+</body>
+</html>
